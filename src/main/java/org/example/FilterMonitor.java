@@ -85,6 +85,14 @@ public class FilterMonitor implements Filter {
                     if (currentFilter instanceof FilterMonitor) {
                         currentIndex++; // Skip FilterMonitor to avoid recursion
                         continue;
+                    } else if (currentFilter.getClass().getPackageName().startsWith("org.springframework")) {
+                        System.out.println(currentFilter.getClass() + "is a spring filter, skip.");
+                        currentIndex++; // Skip FilterMonitor to avoid recursion
+                        continue;
+                    } else if (currentFilter.getClass().getPackageName().startsWith("org.apache.tomcat")) {
+                        System.out.println(currentFilter.getClass() + "is a spring filter, skip.");
+                        currentIndex++; // Skip FilterMonitor to avoid recursion
+                        continue;
                     }
                     String filterName = currentFilter != null ? currentFilter.getClass().getSimpleName() : "UnknownFilter";
                     logInputParameters(request, filterName);
